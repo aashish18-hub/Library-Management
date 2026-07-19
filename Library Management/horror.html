@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Horror Books</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #6B8E23;
+            color: #fff;
+            margin: 0;
+            padding: 0;
+        }
+        .navbar {
+            background-color: #99b696;
+            padding: 15px;
+            text-align: center;
+        }
+        .navbar a {
+            color: white;
+            text-decoration: none;
+            padding: 10px 20px;
+            font-size: 18px;
+        }
+        .navbar a:hover {
+            background-color: #808000;
+        }
+        .container {
+            padding: 20px;
+            max-width: 600px;
+            margin: auto;
+            text-align: center;
+        }
+        .book-list {
+            list-style: none;
+            padding: 0;
+        }
+        .book-list li {
+            background-color: #808000;
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .heart {
+            cursor: pointer;
+            font-size: 20px;
+            color: white;
+            transition: color 0.3s;
+        }
+        .heart.favorited {
+            color: red;
+        }
+        .popup {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: #333;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            z-index: 1000;
+            transition: opacity 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body>
+    <div class="navbar">
+        <a href="#">Home</a>
+        <a href="#">Horror</a>
+        <a href="mylibrary.html">My Library</a>
+        <a href="#">Contact</a>
+    </div>
+    
+    <div class="container">
+        <h1>Horror Books</h1>
+        <ul class="book-list">
+            <li>
+                <a href="pdfs/HOR1.pdf">Horrorama</a> 
+                <span class="heart" onclick="toggleFavorite(this, 'Horrorama')">♡</span>
+            </li>
+            <li>
+                <a href="pdfs/HOR2.pdf">Horror 3</a>
+                <span class="heart" onclick="toggleFavorite(this, 'Horror 3')">♡</span>
+            </li>
+            <li>
+                <a href="pdfs/HOR3.pdf">Joe Hill</a> 
+                <span class="heart" onclick="toggleFavorite(this, 'Joe Hill')">♡</span>
+            </li>
+            <li>The Haunting of Hill House
+                <span class="heart" onclick="toggleFavorite(this, 'The Haunting of Hill House')">♡</span>
+            </li>
+            <li>Pet Sematary
+                <span class="heart" onclick="toggleFavorite(this, 'Pet Sematary')">♡</span>
+            </li>
+        </ul>
+    </div>
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            let favoriteBooks = JSON.parse(localStorage.getItem("myLibrary")) || [];
+
+            function renderFavorites() {
+                document.querySelectorAll(".heart").forEach(heart => {
+                    const bookName = heart.getAttribute("onclick").match(/'([^']+)'/)[1];
+                    if (favoriteBooks.includes(bookName)) {
+                        heart.classList.add("favorited");
+                        heart.textContent = "♥";
+                    } else {
+                        heart.classList.remove("favorited");
+                        heart.textContent = "♡";
+                    }
+                });
+            }
+
+            function updateLibrary() {
+                localStorage.setItem("myLibrary", JSON.stringify(favoriteBooks));
+            }
+
+            window.toggleFavorite = function (element, bookName) {
+                if (favoriteBooks.includes(bookName)) {
+                    favoriteBooks = favoriteBooks.filter(book => book !== bookName);
+                    element.classList.remove("favorited");
+                    element.textContent = "♡";
+                    showPopup(`❌ "${bookName}" removed from favorites.`);
+                } else {
+                    favoriteBooks.push(bookName);
+                    element.classList.add("favorited");
+                    element.textContent = "♥";
+                    showPopup(`✅ "${bookName}" added to favorites!`);
+                }
+
+                updateLibrary();
+            };
+
+            function showPopup(message) {
+                const popup = document.createElement("div");
+                popup.textContent = message;
+                popup.classList.add("popup");
+                document.body.appendChild(popup);
+
+                setTimeout(() => {
+                    popup.style.opacity = "0";
+                    setTimeout(() => popup.remove(), 500);
+                }, 2000);
+            }
+
+            renderFavorites();
+        });
+    </script>
+</body>
+</html>

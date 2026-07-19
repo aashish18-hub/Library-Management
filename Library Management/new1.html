@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bibliophile's Heaven</title>
+  <link rel="stylesheet" href="new1.css">
+</head>
+<body>
+  <!-- Navigation -->
+  <nav>
+    <ul class="menu">
+      <li><a href="new1.html">Home</a></li>
+      <li class="dropdown">
+        <a href="category.html">Categories ▼</a>
+        <ul class="dropdown-menu">
+          <li><a href="#">Fiction</a></li>
+          <li><a href="#">Science Fiction</a></li>
+          <li><a href="#">Mystery</a></li>
+          <li><a href="#">Romance</a></li>
+          <li><a href="#">Fantasy</a></li>
+        </ul>
+      </li>
+      <li><a href="mylibrary.html">My Library</a></li>
+    </ul>
+    <!-- Auth Links (Shown when no user is logged in) -->
+    <ul class="auth" id="authLinks">
+      <li><a href="login.html">Log In</a></li>
+      <li><a href="sign.html">Sign Up</a></li>
+    </ul>
+    <!-- Logout Section (Shown when a user is logged in) -->
+    <ul class="logout" id="logoutSection" style="display: none;">
+      <li><button id="logoutBtn">Logout</button></li>
+    </ul>
+  </nav>
+
+  <!-- Search Section -->
+  <section class="search-container">
+    <h1 class="library-name">Bibliophile's Heaven</h1>
+    <div class="search-box">
+      <input type="text" id="searchBar" placeholder="Search for books...">
+      <button onclick="searchBooks()">🔍</button>
+    </div>
+  </section>
+
+  <footer>
+    <p>&copy; 2025 Bibliophile's Heaven | Privacy Policy | Contact</p>
+  </footer>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", function() {
+      // Check if user is logged in
+      const loggedInUser = localStorage.getItem("loggedInUser");
+      const authLinks = document.getElementById("authLinks");
+      const logoutSection = document.getElementById("logoutSection");
+
+      // If logged in, hide Log In/Sign Up and show Logout
+      if (loggedInUser) {
+        authLinks.style.display = "none";
+        logoutSection.style.display = "block";
+      } else {
+        // If no user logged in, redirect to login page
+        alert("Please log in to access all features of the homepage.");
+        window.location.href = "login.html";
+        return;
+      }
+
+      // Logout functionality
+      document.getElementById("logoutBtn").addEventListener("click", function() {
+        localStorage.removeItem("loggedInUser"); // Clear login data
+        alert("You have been logged out.");
+        window.location.href = "login.html"; // Redirect to login page
+      });
+    });
+
+    // Example search function
+    function searchBooks() {
+      const query = document.getElementById("searchBar").value.trim();
+      if (!query) {
+        alert("Please enter a book name to search!");
+        return;
+      }
+      window.location.href = "search.html?query=" + encodeURIComponent(query);
+    }
+  </script>
+  
+  <!-- Include any additional JS functionality in new1.js if needed -->
+  <script src="new1.js"></script>
+</body>
+</html>

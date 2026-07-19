@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Categories - Bibliophile's Heaven</title>
+    <link rel="stylesheet" href="category.css">
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav>
+        <ul class="menu">
+            <li><a href="new1.html">Home</a></li>
+            <li><a href="mylibrary.html">My Library</a></li>
+        </ul>
+        
+    </nav>
+
+    <!-- Search Section -->
+    <section class="search-container">
+        <h1 class="library-name">Bibliophile's Heaven</h1>
+        <div class="search-box">
+            <input type="text" id="searchBar" placeholder="Search for books...">
+            <button onclick="searchBooks()">🔍</button>
+        </div>
+        <p id="searchError" class="error-message"></p>
+    </section>
+
+    <!-- Categories Section -->
+    <section class="categories-container">
+        <h1 class="section-title">📖 Explore Categories</h1>
+        <div class="categories">
+            <a class="category-card" href="genre.html">Fiction</a>
+            <a class="category-card" href="scific.html">Science Fiction</a>
+            <a class="category-card" href="mystry.html">Mystery</a>
+            <a class="category-card" href="romance.html">Romance</a>
+            <a class="category-card" href="horror.html">Horror</a>
+            <a class="category-card" href="thriller.html">Thriller</a>
+            <a class="category-card" href="hisfic.html">Historical Fiction</a>
+            <a class="category-card" href="poetry.html">Poetry</a>
+            <a class="category-card" href="biography.html">Biography</a>
+            <a class="category-card" href="selfhelp.html">Self-Help</a>
+            <a class="category-card" href="philosophy.html">Philosophy</a>
+            <a class="category-card" href="tech.html">Technology</a>
+            <a class="category-card" href="science.html">Science</a>
+            <a class="category-card" href="adv.html">Adventure</a>
+        </div>
+    </section>
+
+    <!-- Books List Section -->
+    <section class="books-container">
+        <h2 class="book-title">Books in this Category:</h2>
+        <ul id="bookList"></ul>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 Bibliophile's Heaven | Privacy Policy | Contact</p>
+    </footer>
+
+    
+    <script src="book.js"></script>
+
+</body>
+</html>
